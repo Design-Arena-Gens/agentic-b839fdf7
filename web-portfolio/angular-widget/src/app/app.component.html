@@ -1,0 +1,60 @@
+<section class="widget">
+  <header class="hero">
+    <div class="hero__tag">3+ Years of Frontend Craft</div>
+    <h2>{{ name }}</h2>
+    <p class="hero__title">{{ title }}</p>
+    <p class="hero__mission">{{ mission }}</p>
+    <p class="hero__meta">{{ location }}</p>
+    <nav class="hero__links">
+      <a *ngFor="let link of socialLinks" [href]="link.url" target="_blank" rel="noreferrer">
+        {{ link.label }}
+      </a>
+    </nav>
+  </header>
+
+  <div class="grid">
+    <article class="panel">
+      <h3>Recent Impact</h3>
+      <div class="experience" (click)="cycleExperience()" tabindex="0">
+        <p class="experience__company">{{ currentExperience().company }} · {{ currentExperience().period }}</p>
+        <p class="experience__role">{{ currentExperience().role }}</p>
+        <p class="experience__summary">{{ currentExperience().summary }}</p>
+        <ul class="pill-row">
+          <li *ngFor="let tech of currentExperience().stack">{{ tech }}</li>
+        </ul>
+        <p class="experience__hint">Click to explore the next story</p>
+      </div>
+      <div class="experience__index">
+        <span *ngFor="let _ of experiences; let i = index" [class.active]="i === highlightIndex()"></span>
+      </div>
+    </article>
+
+    <article class="panel">
+      <h3>Focus Areas</h3>
+      <ul class="focus-list">
+        <li *ngFor="let focus of focusAreas">
+          <div>
+            <h4>{{ focus.title }}</h4>
+            <p>{{ focus.description }}</p>
+          </div>
+        </li>
+      </ul>
+    </article>
+
+    <article class="panel">
+      <h3>Featured Projects</h3>
+      <ul class="projects">
+        <li *ngFor="let project of projects">
+          <div>
+            <p class="projects__name">{{ project.name }}</p>
+            <p class="projects__description">{{ project.description }}</p>
+            <ul class="pill-row">
+              <li *ngFor="let tech of project.tech">{{ tech }}</li>
+            </ul>
+          </div>
+          <a [href]="project.link" target="_blank" rel="noreferrer">View</a>
+        </li>
+      </ul>
+    </article>
+  </div>
+</section>
